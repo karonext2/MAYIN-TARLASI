@@ -1,0 +1,606 @@
+/* ==========================================================================
+   NEONSWEEPER - MODERN GLASSMORPHIC DESIGN SYSTEM
+   ========================================================================== */
+
+/* Tema Renk Tanımlamaları ve Değişkenler */
+:root {
+    /* Varsayılan Tema: Neon Mavi (Cyber) */
+    --primary-rgb: 0, 240, 255;
+    --primary: #00f0ff;
+    --primary-glow: rgba(0, 240, 255, 0.4);
+    
+    --bg-dark: #080810;
+    --bg-surface: rgba(18, 18, 30, 0.65);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(0, 240, 255, 0.3);
+    
+    --text-main: #f0f0f5;
+    --text-muted: #8a8a9e;
+    
+    /* Mayın ve Kazanma Durumları */
+    --danger: #ff0055;
+    --danger-glow: rgba(255, 0, 85, 0.4);
+    --success: #39ff14;
+    --success-glow: rgba(57, 255, 20, 0.4);
+    --warning: #ffaa00;
+    --warning-glow: rgba(255, 170, 0, 0.4);
+
+    /* Sayı Renkleri (Neon Tonları) */
+    --num-1: #00e5ff;
+    --num-2: #24ff70;
+    --num-3: #ff2a6d;
+    --num-4: #9d4edd;
+    --num-5: #ff9e00;
+    --num-6: #05a8aa;
+    --num-7: #ff0055;
+    --num-8: #ffffff;
+    
+    --font-sans: 'Outfit', sans-serif;
+    --border-radius-lg: 16px;
+    --border-radius-md: 10px;
+    --border-radius-sm: 6px;
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Tema Alternatifleri */
+body.theme-emerald {
+    --primary-rgb: 57, 255, 20;
+    --primary: #39ff14;
+    --primary-glow: rgba(57, 255, 20, 0.4);
+    --border-hover: rgba(57, 255, 20, 0.3);
+}
+
+body.theme-violet {
+    --primary-rgb: 176, 38, 255;
+    --primary: #b026ff;
+    --primary-glow: rgba(176, 38, 255, 0.4);
+    --border-hover: rgba(176, 38, 255, 0.3);
+}
+
+body.theme-amber {
+    --primary-rgb: 255, 170, 0;
+    --primary: #ffaa00;
+    --primary-glow: rgba(255, 170, 0, 0.4);
+    --border-hover: rgba(255, 170, 0, 0.3);
+}
+
+/* Temel Ayarlar */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(var(--primary-rgb), 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(var(--primary-rgb), 0.03) 0%, transparent 40%),
+        radial-gradient(50% 50% at 50% 50%, rgba(10, 10, 18, 0.5) 0%, #05050a 100%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px 10px;
+}
+
+/* Arka Plan Efekt Tuvali */
+#effect-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Glassmorphism Panel Tasarımı */
+.glass {
+    background: var(--bg-surface);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.glass:hover {
+    border-color: rgba(var(--primary-rgb), 0.15);
+    box-shadow: 0 8px 32px 0 rgba(var(--primary-rgb), 0.05);
+}
+
+/* Uygulama Konteyneri */
+.app-container {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 2;
+}
+
+/* Header Tasarımı */
+.app-header {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.logo {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, #ffffff 30%, var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(var(--primary-rgb), 0.3);
+    display: inline-block;
+}
+
+.logo span {
+    color: var(--primary);
+    -webkit-text-fill-color: initial;
+    text-shadow: 0 0 15px var(--primary-glow);
+}
+
+.tagline {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+/* Durum Paneli (Üst Bar) */
+.status-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    gap: 15px;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 8px 16px;
+    border-radius: var(--border-radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.status-icon {
+    font-size: 1.2rem;
+}
+
+.counter-display {
+    font-family: monospace;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary-glow);
+    letter-spacing: 1.5px;
+    min-width: 45px;
+    text-align: center;
+}
+
+/* Smile/Reset Butonu */
+.face-button {
+    background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.15), transparent), rgba(var(--primary-rgb), 0.1);
+    border: 2px solid var(--primary);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: 0 0 15px var(--primary-glow);
+    transition: var(--transition-smooth);
+    outline: none;
+}
+
+.face-button:hover {
+    transform: scale(1.1);
+    background: rgba(var(--primary-rgb), 0.2);
+    box-shadow: 0 0 25px var(--primary-glow);
+}
+
+.face-button:active {
+    transform: scale(0.95);
+}
+
+/* Oyun Tahtası Dış Konteyner */
+.grid-outer-container {
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto; /* Tahtanın büyük olduğu durumlarda taşmayı önler */
+    max-height: 70vh;
+}
+
+.grid-board {
+    display: grid;
+    gap: 4px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 6px;
+    border-radius: var(--border-radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Hücre Tasarımı */
+.cell {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--border-radius-sm);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%), rgba(30, 30, 45, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.cell:hover:not(.revealed):not(.flagged) {
+    background: rgba(var(--primary-rgb), 0.15);
+    border-color: var(--primary);
+    box-shadow: 0 0 8px var(--primary-glow);
+    transform: translateY(-1px);
+}
+
+.cell:active:not(.revealed):not(.flagged) {
+    transform: scale(0.95);
+}
+
+/* Açılmış Hücre */
+.cell.revealed {
+    background: rgba(10, 10, 18, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+    cursor: default;
+    transform: none !important;
+}
+
+/* Bayraklı Hücre */
+.cell.flagged {
+    animation: flagPop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.cell.flagged::after {
+    content: "🚩";
+    font-size: 0.95rem;
+    filter: drop-shadow(0 0 4px var(--warning-glow));
+}
+
+/* Yanlış Bayrak Koyulan Hücre (Oyun Bittiğinde) */
+.cell.wrong-flag {
+    background: rgba(255, 0, 85, 0.1);
+    border-color: rgba(255, 0, 85, 0.3);
+}
+
+.cell.wrong-flag::after {
+    content: "❌";
+    font-size: 0.8rem;
+}
+
+/* Sayıların Renk Sınıfları */
+.cell.num-1 { color: var(--num-1); text-shadow: 0 0 6px rgba(0, 229, 255, 0.3); }
+.cell.num-2 { color: var(--num-2); text-shadow: 0 0 6px rgba(36, 255, 112, 0.3); }
+.cell.num-3 { color: var(--num-3); text-shadow: 0 0 6px rgba(255, 42, 109, 0.3); }
+.cell.num-4 { color: var(--num-4); text-shadow: 0 0 6px rgba(157, 78, 221, 0.3); }
+.cell.num-5 { color: var(--num-5); text-shadow: 0 0 6px rgba(255, 158, 0, 0.3); }
+.cell.num-6 { color: var(--num-6); text-shadow: 0 0 6px rgba(5, 168, 170, 0.3); }
+.cell.num-7 { color: var(--num-7); text-shadow: 0 0 6px rgba(255, 0, 85, 0.3); }
+.cell.num-8 { color: var(--num-8); text-shadow: 0 0 6px rgba(255, 255, 255, 0.3); }
+
+/* Mayınlı Hücre */
+.cell.mine {
+    background: rgba(255, 0, 85, 0.2);
+    border-color: var(--danger);
+    box-shadow: inset 0 0 10px rgba(255, 0, 85, 0.5);
+    animation: mineExplode 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.cell.mine::after {
+    content: "💣";
+    font-size: 0.95rem;
+    filter: drop-shadow(0 0 6px var(--danger-glow));
+}
+
+.cell.mine-triggered {
+    background: var(--danger);
+    border-color: #ff88a8;
+    box-shadow: 0 0 20px var(--danger);
+}
+
+/* Ayarlar Paneli */
+.settings-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+}
+
+.difficulty-selectors {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Genel Buton Tasarımları */
+.btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    flex: 1;
+    transition: var(--transition-smooth);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    outline: none;
+}
+
+.btn:hover {
+    color: var(--text-main);
+    border-color: var(--border-hover);
+    background: rgba(var(--primary-rgb), 0.08);
+}
+
+.btn.active {
+    color: #ffffff;
+    background: rgba(var(--primary-rgb), 0.15);
+    border-color: var(--primary);
+    box-shadow: 0 0 12px var(--primary-glow);
+}
+
+.btn-primary {
+    background: rgba(var(--primary-rgb), 0.2);
+    border-color: var(--primary);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: rgba(var(--primary-rgb), 0.3);
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.btn-danger {
+    background: rgba(255, 0, 85, 0.1);
+    border-color: rgba(255, 0, 85, 0.2);
+    color: #ff88a8;
+}
+
+.btn-danger:hover {
+    background: rgba(255, 0, 85, 0.2);
+    border-color: var(--danger);
+    color: #ffffff;
+    box-shadow: 0 0 12px var(--danger-glow);
+}
+
+/* Özel Ayarlar Paneli */
+.custom-settings-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: flex-end;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--border-radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    animation: slideDown 0.3s ease forwards;
+}
+
+.custom-settings-form.hidden {
+    display: none;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 100px;
+}
+
+.form-group label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.form-group input {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    color: var(--text-main);
+    padding: 8px 12px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    width: 100%;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 8px var(--primary-glow);
+}
+
+/* Ek/Yardımcı Kontroller */
+.utility-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 15px;
+}
+
+.utility-controls .btn-icon {
+    flex: 2;
+}
+
+.utility-controls #reset-stats-btn {
+    flex: 1;
+}
+
+/* Bilgi ve İstatistik Kartları */
+.info-section {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 20px;
+}
+
+.info-card {
+    padding: 20px;
+}
+
+.info-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-main);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 8px;
+}
+
+.stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stat-entry {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.stat-value {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.instructions-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.instructions-list strong {
+    color: var(--text-main);
+}
+
+/* Footer */
+.app-footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.2);
+    margin-top: 10px;
+}
+
+/* ==========================================================================
+   ANİMASYONLAR VE KEYFRAMELER
+   ========================================================================== */
+
+@keyframes flagPop {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes mineExplode {
+    0% { transform: scale(0.5); opacity: 0; filter: brightness(3); }
+    40% { transform: scale(1.1); filter: brightness(1.5); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideDown {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Grid Sarsılması (Mayın Patlayınca) */
+.shake-animation {
+    animation: gridShake 0.4s ease-in-out;
+}
+
+@keyframes gridShake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+    20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+/* ==========================================================================
+   RESPONSIVE UYUMLULUK
+   ========================================================================== */
+@media (max-width: 600px) {
+    body {
+        padding: 10px 5px;
+    }
+    
+    .app-container {
+        gap: 15px;
+    }
+    
+    .logo {
+        font-size: 1.8rem;
+    }
+    
+    .status-panel {
+        padding: 12px 15px;
+    }
+    
+    .difficulty-selectors {
+        flex-wrap: wrap;
+    }
+    
+    .difficulty-selectors .btn {
+        flex: 1 1 40%;
+    }
+    
+    .info-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .cell {
+        width: 28px;
+        height: 28px;
+        font-size: 0.95rem;
+    }
+
+    .utility-controls {
+        flex-wrap: wrap;
+    }
+
+    .utility-controls .btn-icon {
+        flex: 1 1 100%;
+    }
+}
